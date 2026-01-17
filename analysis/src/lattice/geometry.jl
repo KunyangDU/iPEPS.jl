@@ -30,42 +30,6 @@ function kbasis2(basis::Vector)
     return kbasis2
 end
 
-
-function FBZboundary!(ax::Axis,BDpoint::Matrix;
-    linewidth::Number = 2.0,
-    color::Symbol = :black,
-    showbasis::Bool = false,
-    arrowsize::Number = 0.2,
-    arrowwidth::Number = 2.0,
-    arrowcolor::Symbol = :blue,kwargs...
-    )
-    BDpoint = hcat(BDpoint,BDpoint[:,1])
-    boundary!(ax,BDpoint;linewidth = linewidth,color = color,kwargs...)
-    if showbasis
-        arrow0!(ax,0,0,KBASIS2[1]...;arrowsize = arrowsize,color = arrowcolor,linewidth = arrowwidth)
-        arrow0!(ax,0,0,KBASIS2[2]...;arrowsize = arrowsize,color = arrowcolor,linewidth = arrowwidth)
-    end
-
-end
-
-function boundary!(ax::Axis,BDpoint::Matrix;kwargs...)
-    boundary!(ax,collect(eachcol(BDpoint));kwargs...) 
-end
-
-function boundary!(ax::Axis,BDpoint::Vector;basis = KBASIS2,
-    shift = [0.,0.],
-    linewidth::Number = 2.0,
-    color::Symbol = :black,
-    breathing = 1,kwargs...)
-    coord = [basism(basis)*collect(vec) for vec in BDpoint]
-    x = breathing*vcat([coord[ii][1] for ii in eachindex(coord)],coord[1][1]) .+ shift[1]
-    y = breathing*vcat([coord[ii][2] for ii in eachindex(coord)],coord[1][2]) .+ shift[2]
-    lines!(ax,x,y,linewidth = linewidth,color = color;kwargs...)
-end
-
-FBZboundary!(ax::Axis,BDpoint::Vector;kwargs...) = FBZboundary!(ax,hcat(collect.(BDpoint)...);kwargs...)
-
-
 basism(basis::Vector) = hcat(collect.(basis)...)
 
 function isinside(target::Vector,boundary::Matrix;isboundary::Bool = false,tol::Float64 = 1e-8)

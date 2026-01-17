@@ -1,6 +1,6 @@
 
 # aux Latt: nn2d. nntable
-mutable struct LGState{Lx,Ly} <: AbstractState
+mutable struct LGState{L,Lx,Ly} <: AbstractState
     Γ::Vector{AbstractTensorMap}
     λ::Vector{AbstractTensorMap}
     # nnsites::Tuple
@@ -9,13 +9,13 @@ mutable struct LGState{Lx,Ly} <: AbstractState
     λindex::Tuple
     pspace::ElementarySpace
     function LGState(Latt::AbstractLattice)
-        return new{size(Latt)...}(Vector{AbstractTensorMap}(),Vector{AbstractTensorMap}(),Dict{Tuple,Tuple}(),Dict{Tuple,AbstractDirection}(),(),ℂ^1)
+        return new{length(Latt),size(Latt)...}(Vector{AbstractTensorMap}(),Vector{AbstractTensorMap}(),Dict{Tuple,Tuple}(),Dict{Tuple,AbstractDirection}(),(),ℂ^1)
     end
     LGState(Map::LatticeMapping) = LGState(Map.auxLatt)
 end
 
-Base.length(::LGState{Lx, Ly}) where {Lx,Ly} = Lx*Ly
-Base.size(::LGState{Lx, Ly}) where {Lx,Ly} = (Lx,Ly)
+Base.length(::LGState{L}) where L = L
+Base.size(::LGState{L, Lx, Ly}) where {L, Lx,Ly} = (Lx,Ly)
 
 
 Base.getindex(ψ::LGState, i::Int64) = ψ.Γ[i],map(x -> ψ.λ[x],ψ.λindex[i])...

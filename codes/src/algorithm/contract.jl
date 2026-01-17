@@ -53,8 +53,5 @@ function actionud(tmp::AbstractTensorMap, O::AbstractTensorMap{T,S,3,2}) where {
     return tmp′
 end
 
-function λΓcontract(Γ::AbstractTensorMap, 
-    λlr::AbstractTensorMap, λlu::AbstractTensorMap, λld::AbstractTensorMap, λll::AbstractTensorMap)
-    @tensor Γl′[-1,-2,-3;-4,-5] ≔ λlr[-1,1] * λlu[-2,2] * λll[5,-5] * λld[4,-4] * Γ[1,2,-3,4,5]
-    return Γl′
-end
+λΓcontract(Γ::AbstractTensorMap, λr::AbstractTensorMap, λu::AbstractTensorMap, λd::AbstractTensorMap, λl::AbstractTensorMap) = (@tensor Γ′[-1,-2,-3;-4,-5] ≔ λr[-1,1] * λu[-2,2] * λl[5,-5] * λd[4,-4] * Γ[1,2,-3,4,5])
+λΓ2M(Γ::AbstractTensorMap, λr::AbstractTensorMap, λu::AbstractTensorMap, λd::AbstractTensorMap, λl::AbstractTensorMap) = λΓcontract(Γ,sqrt(λr),sqrt(λu),sqrt(λd),sqrt(λl))

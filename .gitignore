@@ -4,3 +4,4 @@
 *.vscode
 *.DS_store
 backups*
+data

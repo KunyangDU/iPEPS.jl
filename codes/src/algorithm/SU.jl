@@ -8,6 +8,7 @@ function SU!(ψ::LGState, H::Hamiltonian, algo::SimpleUpdate{Sch};
     for (iτ,τ) in enumerate(algo.τs)
         tmpto = TimerOutput()
         algo.τ = τ
+        algo.N = algo.Ns[iτ]
         E = 0.0
         ΔE = 0.0
         tol = 0.0
@@ -52,8 +53,8 @@ function _SUupdate!(ψ::LGState, H::Hamiltonian, algo::SimpleUpdate;seed::Int64 
     to = TimerOutput()
 
     Nthr = get_num_threads_julia()
-    if Nthr > 1
-        for items in shuffle(H.partition)
+    if Nthr > 1 && algo.ismultithreading
+        for items in (H.partition)
             n_blas = min(max(1, div(Nthr, length(items))), 8)
             BLAS.set_num_threads(n_blas)
 
@@ -108,7 +109,7 @@ function _SUupdate!(ψ::LGState, H::Hamiltonian, algo::SimpleUpdate;seed::Int64 
         end
 
     else
-        for (((i,vi),(j,vj)),Heff) in shuffle(collect(H.H2))
+        for (((i,vi),(j,vj)),Heff) in (collect(H.H2))
             setdiff!(sites1,[i,j])
 
             @timeit to "build Heff" begin

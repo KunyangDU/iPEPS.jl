@@ -5,3 +5,5 @@ mutable struct DynamicSU <: AbstractAlgorithm
     count::Int64
     DynamicSU(N::Int64) = new(N,0)
 end
+
+struct FastRG <: AbstractAlgorithm end

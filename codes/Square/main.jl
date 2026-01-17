@@ -7,7 +7,7 @@ Latt = PeriSqua(Lx,Ly)
 @save "$(dataname)/Latt_$(Lx)x$(Ly).jld2" Latt
 Map = PeriSquaMapping(Latt)
 
-D = 6
+D = 2
 
 sualgo = SimpleUpdate(
     DynamicSU(3),
