@@ -6,8 +6,8 @@ Lx = 3
 Ly = 3
 @load "$(dataname)/Latt_$(Lx)x$(Ly).jld2" Latt
 
-D = 8
-lsh = 2.9:0.01:3.2
+D = 10
+lsh = vcat(1.5:0.04:2.86,2.9:0.01:3.2,3.24:0.04:3.5)
 # proj = [0,0,1]
 lsSpo = zeros(length(lsh),length(Latt),3)
 params = (Jxy = 0.070945945945946, Jz = 1.0)
@@ -44,8 +44,12 @@ xlabel = L"h",ylabel = L"S_{z}")
 scatterlines!(axxy,lsh,lsSxy,linewidth = 2,color = :red)
 scatterlines!(axz,lsh,lsSz,linewidth = 2,color = :red)
 # scatter!(axxy,3.07,0.0)
-xlims!(axxy,extrema(lsh))
-xlims!(axz,extrema(lsh))
+# xlims!(axxy,extrema(lsh))
+# xlims!(axz,extrema(lsh))
+xlims!(axxy,2.9,3.2)
+xlims!(axz, 2.9,3.2)
+ylims!(axxy,-0.005, 0.04)
+ylims!(axz,1/6 - 0.02, 1/2+0.02)
 
 hidexdecorations!(axxy,ticks = false,grid = false)
 

@@ -27,6 +27,7 @@ function SU!(ψ::LGState, H::Hamiltonian, algo::SimpleUpdate{Sch};
             if mod(i,showperstep) == 0
                 show(tmpto;title = "τ = $(τ) - $(i)/$(algo.N)")
                 println("\nE = $(E), ΔE/|E| = $(ΔE / abs(E)), TruncErr = $(ϵ), λErr = $(tol)")
+                flush(stdout)
             end
         end
         
@@ -35,6 +36,7 @@ function SU!(ψ::LGState, H::Hamiltonian, algo::SimpleUpdate{Sch};
         merge!(to,tmpto)
         show(to;title = "Simple Update")
         println("\nE = $(E), ΔE/|E| = $(ΔE / abs(E)), TruncErr = $(ϵ), λErr = $(tol)")
+        flush(stdout)
     end
     Sch <: FastSU && dismerge_λ!(ψ)
     return ψ

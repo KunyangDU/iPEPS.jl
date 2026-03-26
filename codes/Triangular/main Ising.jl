@@ -10,7 +10,7 @@ Map = XCPeriTriaMapping(Latt)
 
 D = 8
 
-for h in vcat(1.5:0.1:2.8,3.3:0.1:3.5)
+for h in 0.0
 params = (Jxy = 0.070945945945946, Jz = 1.0, h = h)
 sualgo = SimpleUpdate(
     DynamicSU(3),
